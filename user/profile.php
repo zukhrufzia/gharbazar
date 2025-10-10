@@ -13,7 +13,7 @@ $buyer_id = $_SESSION['id'];
 $query = mysqli_query($conn, "SELECT * FROM users WHERE id='$buyer_id'");
 $buyer = mysqli_fetch_assoc($query);
 
-$booking_count_query = mysqli_query($conn, "SELECT COUNT(*) AS total FROM bookings WHERE buyer_id = '$buyer_id'");
+$booking_count_query = mysqli_query($conn, "SELECT COUNT(*) AS total FROM orders WHERE buyer_id = '$buyer_id'");
 $booking_count = mysqli_fetch_assoc($booking_count_query)['total'];
 ?>
 

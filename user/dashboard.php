@@ -138,24 +138,44 @@ $orders = mysqli_query($conn, "
           border-bottom: 2px solid #e0dcdc;
           padding-bottom: 10px;
       }
-      .btn-group-center {
-          display: flex;
-          justify-content: center;
-          gap: 15px;
-          margin-top: 30px;
-      }
-      .btn-primary:hover{
-         background-color: #856404;
-           border-color:#856404;
-      }
-        .btn-success:hover{
-         background-color:black;
-           border-color:black;
-      }
-         .btn-danger:hover{
-         background-color:#444;
-           border-color:#444;
-      }
+.btn-group-center {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-group-center .btn {
+    width: auto;       /* Let buttons take only the space they need */
+    max-width: 180px;  /* Optional: limit maximum width */
+    padding: 10px 20px; /* Adjust padding for size */
+    transition: all 0.3s ease;
+}
+
+.btn-group-center .btn-primary:hover {
+    background-color: #856404;
+    border-color: #856404;
+}
+
+.btn-group-center .btn-success:hover {
+    background-color: black;
+    border-color: black;
+}
+
+.btn-group-center .btn-danger:hover {
+    background-color: #444;
+    border-color: #444;
+}
+
+/* Mobile-friendly stacking */
+@media(max-width: 576px){
+    .btn-group-center {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
       .row.g-4 {
     display: flex;
     flex-wrap: wrap;
@@ -219,6 +239,33 @@ $orders = mysqli_query($conn, "
     padding: 5px 10px;
     border-radius: 20px;
     display: inline-block;
+}
+/* Mobile-friendly table (card view) */
+@media(max-width: 768px) {
+    .table thead { display: none; }
+    .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+    .table tr { 
+        margin-bottom: 15px; 
+        border: 1px solid #ccc; 
+        border-radius: 12px; 
+        padding: 10px; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border-top: none;
+    }
+    .table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        text-transform: capitalize;
+    }
 }
 
     </style>
@@ -295,31 +342,28 @@ $orders = mysqli_query($conn, "
             <tbody>
             <?php if(mysqli_num_rows($orders) > 0): ?>
                 <?php while($row = mysqli_fetch_assoc($orders)): ?>
-                    <tr>
-                        <td><?php echo $row['id']; ?></td>
-                        <td><?php echo htmlspecialchars($row['product_name']); ?></td>
-                        <td><?php echo $row['quantity']; ?></td>
-                      <td>Rs <?php echo number_format($row['price'] * $row['quantity']); ?></td>
-     <td>
-<?php 
+     <tr>
+    <td data-label="Order ID"><?php echo $row['id']; ?></td>
+    <td data-label="Product"><?php echo htmlspecialchars($row['product_name']); ?></td>
+    <td data-label="Quantity"><?php echo $row['quantity']; ?></td>
+    <td data-label="Total Price">Rs <?php echo number_format($row['price'] * $row['quantity']); ?></td>
+    <td data-label="Status">
+        <?php 
+        $status = strtolower($row['seller_status']);
+        if ($status == 'pending') {
+            echo '<span class="status-pending">Pending</span>';
+        } elseif ($status == 'in process') {
+            echo '<span class="status-delivered">In Process</span>';
+        } elseif ($status == 'delivered') {
+            echo '<span class="status-completed">Completed</span>';
+        } elseif ($status == 'rejected') {
+            echo '<span class="status-pending">Rejected</span>';
+        }
+        ?>
+    </td>
+    <td data-label="Order Date"><?php echo date('d-m-Y', strtotime($row['order_date'])); ?></td>
+</tr>
 
-    $status = strtolower($row['seller_status']);
-    if ($status == 'pending') {
-        echo '<span class="status-pending">Pending</span>';
-    } elseif ($status == 'in process') {
-        echo '<span class="status-delivered">In Process</span>';
-    } elseif ($status == 'delivered') {
-        echo '<span class="status-completed">Completed</span>';
-    } elseif ($status == 'rejected') {
-        echo '<span class="status-pending">Rejected</span>';
-    }
-
-?>
-</td>
-
-
-                        <td><?php echo date('d-m-Y', strtotime($row['order_date'])); ?></td>
-                    </tr>
                 <?php endwhile; ?>
             <?php else: ?>
                 <tr>
@@ -332,12 +376,14 @@ $orders = mysqli_query($conn, "
      </div>
 </div>
 
-    <!-- Quick Action Buttons -->
-    <div class="btn-group-center">
-        <a href="products.php" class="btn btn-primary btn-lg">Shop Products</a>
-        <a href="orders.php" class="btn btn-success btn-lg">My Orders</a>
-        <a href="../logout.php" class="btn btn-danger btn-lg">Logout</a>
-    </div>
+<!-- Quick Action Buttons -->
+<div class="btn-group-center my-4">
+    <a href="products.php" class="btn btn-primary btn-lg">Shop Products</a>
+    <a href="orders.php" class="btn btn-success btn-lg">My Orders</a>
+    <a href="../logout.php" class="btn btn-danger btn-lg">Logout</a>
+</div>
+
+
 </div>
 
 <?php include('footer.php'); ?>

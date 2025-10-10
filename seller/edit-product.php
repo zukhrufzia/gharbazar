@@ -2,7 +2,6 @@
 session_start();
 include('../conn.php'); 
 
-
 if (!isset($_SESSION['id']) || $_SESSION['role'] !== 'seller') {
     header("Location:../login.php");
     exit();
@@ -10,7 +9,7 @@ if (!isset($_SESSION['id']) || $_SESSION['role'] !== 'seller') {
 
 $seller_id = $_SESSION['id'];
 
-// Get product id from GET to fetch existing product data
+// Get product id
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     echo "<script>alert('Product ID missing'); window.location.href='products.php';</script>";
     exit();
@@ -18,7 +17,7 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 
 $product_id = intval($_GET['id']);
 
-// Fetch current product data with category_id (assuming your products table stores category_id)
+// Fetch current product data
 $query = $conn->prepare("SELECT * FROM products WHERE id = ? AND seller_id = ?");
 $query->bind_param("ii", $product_id, $seller_id);
 $query->execute();
@@ -31,16 +30,25 @@ if ($result->num_rows == 0) {
 
 $product = $result->fetch_assoc();
 
+// Determine selected category (for subcategory fetch)
+$selectedCategory = isset($_POST['category']) ? intval($_POST['category']) : $product['category_id'];
+
+// Fetch subcategories for the selected category
+$subQuery = $conn->prepare("SELECT id, subcategory_name FROM subcategories WHERE category_id = ?");
+$subQuery->bind_param("i", $selectedCategory);
+$subQuery->execute();
+$subResult = $subQuery->get_result();
+
 if (isset($_POST['update_product'])) {
     $name = trim($_POST['name']);
     $description = trim($_POST['description']);
     $price = floatval($_POST['price']);
-    $category_id = intval($_POST['category']);  // Now using category_id
-    $subcategory = isset($_POST['subcategory']) ? trim($_POST['subcategory']) : NULL;
+    $category_id = intval($_POST['category']);
+    $subcategory = isset($_POST['subcategory']) && $_POST['subcategory'] !== '' ? intval($_POST['subcategory']) : NULL;
     $condition = $_POST['condition'];
 
-    // Image handling with validation
-    $image_name = $product['image']; // current image as default
+    // Image handling
+    $image_name = $product['image'];
     $upload_dir = "../images/";
 
     if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
@@ -63,7 +71,6 @@ if (isset($_POST['update_product'])) {
         $new_image_name = uniqid('prod_', true) . '.' . $file_ext;
 
         if (move_uploaded_file($image_tmp, $upload_dir . $new_image_name)) {
-            // Delete old image file if exists
             if (!empty($product['image']) && file_exists($upload_dir . $product['image'])) {
                 unlink($upload_dir . $product['image']);
             }
@@ -74,18 +81,18 @@ if (isset($_POST['update_product'])) {
         }
     }
 
-    // Update query using prepared statement with category_id
-    $updateQuery = $conn->prepare("UPDATE products SET name=?, description=?, price=?, category_id=?, subcategory=?, image=?, condition_type=? WHERE id=? AND seller_id=?");
+    // Update product
+    $updateQuery = $conn->prepare("UPDATE products SET name=?, description=?, price=?, category_id=?, subcategory_id=?, image=?, `condition`=? WHERE id=? AND seller_id=?");
     $updateQuery->bind_param("ssdisssii", $name, $description, $price, $category_id, $subcategory, $image_name, $condition, $product_id, $seller_id);
 
     if ($updateQuery->execute()) {
         echo "<script>alert('Product updated successfully'); window.location.href='products.php';</script>";
+        exit();
     } else {
         echo "<script>alert('Failed to update product');</script>";
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,135 +104,117 @@ if (isset($_POST['update_product'])) {
     <link rel="stylesheet" href="../css/vendor.css" />
     <link rel="stylesheet" href="../css/style.css" />
     <style>
-        /* Your existing styles here */
-        .form-container {
-            max-width: 600px;
-            background-color: #fff;
-            padding: 30px 25px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            margin: 40px auto;
-        }
-        h3 {
-            font-weight: 600;
-            color: #222;
-            margin-bottom: 25px;
-            text-align: center;
-        }
-        label {
-            font-weight: 600;
-            color: #444;
-        }
-       .form-control, .form-select {
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 1rem;
-            padding: 10px 12px;
-            transition: border-color 0.3s ease;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: #0d6efd;
-            box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
-        }
-        .btn-dark {
-            background-color: #343a40;
-            border-color: #343a40;
-            font-weight: 600;
-            border-radius: 25px;
-            padding: 10px 0;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-        }
-       .btn-dark:hover {
-             background-color: #856404;
-           border-color:#856404;
-        }
-        
-        /* For subcategory select container spacing */
-        #subcategoryDiv {
-            margin-top: 1rem;
-        }
-        .current-image {
-            max-width: 150px;
-            margin-bottom: 1rem;
-            display: block;
-        }
+        .form-container { max-width: 600px; background-color: #fff; padding: 30px 25px; border-radius: 8px; border: 1px solid #ddd; margin: 40px auto; }
+        h3 { font-weight: 600; color: #222; margin-bottom: 25px; text-align: center; }
+        label { font-weight: 600; color: #444; }
+        .form-control, .form-select { border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; padding: 10px 12px; }
+        .form-control:focus, .form-select:focus { border-color: #0d6efd; box-shadow: 0 0 5px rgba(13, 110, 253, 0.5); }
+          .btn-outline-dark{
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;    
+     border-color:#C5A992 !important;
+      border-radius: 25px;
+       font-weight: 600;
+      padding: 10px 25px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
+}
+        #subcategoryDiv { margin-top: 1rem; }
+        .current-image { max-width: 150px; margin-bottom: 1rem; display: block; }
     </style>
 </head>
 <body>
-   <?php
-include('navbar.php'); 
-include('navtop.php'); 
-?>
+<?php include('navbar.php'); include('navtop.php'); ?>
 <div class="container">
     <div class="form-container shadow-sm">
         <h3>Update Product</h3>
         <form method="POST" enctype="multipart/form-data" novalidate>
             <div class="mb-3">
-                <label for="name" class="form-label">Product Name:</label>
-                <input type="text" id="name" name="name" class="form-control" value="<?php echo htmlspecialchars($product['name']); ?>" required>
+                <label for="name">Product Name:</label>
+                <input type="text" id="name" name="name" class="form-control" value="<?=htmlspecialchars($product['name'])?>" required>
             </div>
 
             <div class="mb-3">
-                <label for="description" class="form-label">Description:</label>
-                <textarea id="description" name="description" class="form-control" rows="3" required><?php echo htmlspecialchars($product['description']); ?></textarea>
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" class="form-control" rows="3" required><?=htmlspecialchars($product['description'])?></textarea>
             </div>
 
             <div class="mb-3">
-                <label for="price" class="form-label">Price:</label>
-                <input type="number" id="price" name="price" class="form-control" value="<?php echo htmlspecialchars($product['price']); ?>" min="0" step="0.01" required>
+                <label for="price">Price:</label>
+                <input type="number" id="price" name="price" class="form-control" value="<?=htmlspecialchars($product['price'])?>" min="0" step="0.01" required>
             </div>
 
             <div class="mb-3">
-                <label for="categorySelect" class="form-label">Category:</label>
+                <label for="categorySelect">Category:</label>
                 <select id="categorySelect" name="category" class="form-select" required>
                     <option value="" disabled>Select Category</option>
                     <?php
-                    $catQuery = $conn->prepare("SELECT id, category_name FROM categories WHERE seller_id = ?");
-                    $catQuery->bind_param("i", $seller_id);
+                    $catQuery = $conn->prepare("SELECT id, category_name FROM categories");
                     $catQuery->execute();
-                    $result = $catQuery->get_result();
-
-                    while ($row = $result->fetch_assoc()) {
-                        $selected = ($row['id'] == $product['category_id']) ? 'selected' : '';
-                        echo '<option value="' . $row['id'] . '" ' . $selected . '>' . htmlspecialchars($row['category_name']) . '</option>';
+                    $catResult = $catQuery->get_result();
+                    while ($row = $catResult->fetch_assoc()) {
+                        $selected = ($row['id'] == $selectedCategory) ? 'selected' : '';
+                        echo '<option value="'.$row['id'].'" '.$selected.'>'.htmlspecialchars($row['category_name']).'</option>';
                     }
                     ?>
                 </select>
             </div>
 
-       
-
-            <div class="mb-3">
-                <label for="condition" class="form-label">Product Condition:</label>
-                <select id="condition" name="condition" class="form-select" required>
-                    <option value="" disabled>Select Condition</option>
-                    <option value="New" <?php if ($product['condition_type'] === 'New') echo 'selected'; ?>>New</option>
-                    <option value="Second-hand" <?php if ($product['condition_type'] === 'Second-hand') echo 'selected'; ?>>Second-hand</option>
+            <div class="mb-3" id="subcategoryDiv">
+                <label for="subcategorySelect">Subcategory:</label>
+                <select id="subcategorySelect" name="subcategory" class="form-select">
+                    <option value="">Select Subcategory</option>
+                    <?php
+                    while ($sub = $subResult->fetch_assoc()) {
+                        $selected = ($sub['id'] == $product['subcategory_id']) ? 'selected' : '';
+                        echo '<option value="'.$sub['id'].'" '.$selected.'>'.htmlspecialchars($sub['subcategory_name']).'</option>';
+                    }
+                    ?>
                 </select>
             </div>
 
+<div class="mb-3">
+    <label>Product Condition:</label><br>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="condition" id="conditionNew" value="New" <?=($product['condition']==='New')?'checked':''?> required>
+        <label class="form-check-label" for="conditionNew">New</label>
+    </div>
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="condition" id="conditionSecond" value="Second Hand" <?=($product['condition']==='Second Hand')?'checked':''?> required>
+        <label class="form-check-label" for="conditionSecond">Second Hand</label>
+    </div>
+</div>
+
+
             <div class="mb-3">
-                <label class="form-label">Current Image:</label>
-                <?php if (!empty($product['image']) && file_exists('../images/' . $product['image'])): ?>
-                    <img src="../images/<?php echo htmlspecialchars($product['image']); ?>" alt="Current Product Image" class="current-image" />
+                <label>Current Image:</label>
+                <?php if(!empty($product['image']) && file_exists('../images/'.$product['image'])): ?>
+                    <img src="../images/<?=htmlspecialchars($product['image'])?>" class="current-image"/>
                 <?php else: ?>
                     <p>No image uploaded</p>
                 <?php endif; ?>
             </div>
 
             <div class="mb-3">
-                <label for="image" class="form-label">Change Image (optional):</label>
+                <label for="image">Change Image (optional):</label>
                 <input type="file" id="image" name="image" class="form-control" accept="image/*">
             </div>
 
+
             <div class="d-grid">
-                <button type="submit" name="update_product" class="btn btn-dark">Update Product</button>
+                <button type="submit" name="update_product"  style="font-weight:600;"class="btn btn-outline-dark">Update Product</button>
             </div>
         </form>
     </div>
 </div>
-
 <?php include('footer.php'); ?>
 </body>
 </html>

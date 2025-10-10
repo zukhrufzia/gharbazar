@@ -52,7 +52,8 @@ include('navtop.php');
         }
 
         .table thead th {
-            background-color: #5a4400;
+           
+            background-color:#6d5200; 
             color: #fff;
             font-weight: 600;
             padding: 12px 15px;
@@ -170,24 +171,32 @@ include('navtop.php');
                             <?php elseif($row['status'] == 'pending'): ?>
                                 <span class="badge bg-warning text-dark">Pending</span>
                             <?php elseif($row['status'] == 'blocked'): ?>
-                                <span class="badge bg-secondary">Blocked</span>
+                                <span class="badge bg-dark">Blocked</span>
                             <?php else: ?>
                                 <span class="badge bg-danger">Rejected</span>
                             <?php endif; ?>
                         </td>
-                        <td data-label="Actions">
-                            <?php if($row['status'] == 'pending'): ?>
-                                <a href="approve_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Approve</a>
-                                <a href="rejected_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Reject</a>
-                            <?php elseif($row['status'] == 'approved'): ?>
-                                <a href="rejected_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Reject</a>
-                                <a href="block_product.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-warning">Block</a>
-                            <?php elseif($row['status'] == 'blocked'): ?>
-                                <a href="unblock_product.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Unblock</a>
-                            <?php elseif($row['status'] == 'rejected'): ?>
-                                <a href="approve_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Approve</a>
-                            <?php endif; ?>
-                        </td>
+                   <td data-label="Actions">
+    <?php if($row['status'] == 'pending'): ?>
+        <a href="approve_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Approve</a>
+        <a href="rejected_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Reject</a>
+    <?php elseif($row['status'] == 'approved'): ?>
+        <a href="rejected_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Reject</a>
+        <a href="block_product.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-warning">Block</a>
+    <?php elseif($row['status'] == 'blocked'): ?>
+        <a href="unblock_product.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Unblock</a>
+    <?php elseif($row['status'] == 'rejected'): ?>
+        <a href="approve_products.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Approve</a>
+    <?php endif; ?>
+
+    <!-- ✅ Delete Button -->
+    <a href="delete_product.php?id=<?= $row['id'] ?>" 
+       class="btn btn-sm btn-danger" 
+       onclick="return confirm('Are you sure you want to delete this product?');">
+       Delete
+    </a>
+</td>
+
                     </tr>
                 <?php } ?>
                 </tbody>

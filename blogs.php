@@ -9,7 +9,7 @@ $blogs = mysqli_query($conn, "
     ORDER BY b.created_at DESC
     LIMIT 3
 ");
-include('header.php'); 
+include('navbar.php'); 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +26,10 @@ include('header.php');
   <link rel="stylesheet" type="text/css" href="css/style.css" />
   <link rel="stylesheet" type="text/css" href="style.css" />
   <style>
+     body {
+      background-color: #f7f5f0;
+  
+    }
 .btn-outline-coffee {
     color: #6c757d;               /* grey text */
     border: 2px solid #6c757d;   /* grey border */
@@ -38,9 +42,9 @@ include('header.php');
 
 .btn-outline-coffee:hover,
 .btn-outline-coffee:focus {
-    background-color: #4b3e00;   /* coffee background */
+    background-color: #6d5200;   /* coffee background */
     color: #fff;                 /* white text */
-    border-color: #4b3e00;
+    border-color: #6d5200;
 }
 
 
@@ -49,55 +53,47 @@ include('header.php');
 <body>
 <section id="latest-blog" class="py-5 my-5">
     <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-
-                <!-- Section Header -->
-                <div class="section-header text-center mb-5">
-                    <div class="title"><span>Read our articles</span></div>
-                    <h2 class="section-title">Latest Articles</h2>
-                </div>
-
-                <div class="row">
-                    <?php while($row = mysqli_fetch_assoc($blogs)) { ?>
-                        <div class="col-md-4 mb-4">
-                            <article class="blog-article">
-                                <figure>
-                                    <img src="images/<?php echo $row['image']; ?>" 
-                                         alt="Article Image" 
-                                         class="img-fluid rounded">
-                                </figure>
-                                <div class="post-item mt-2">
-                                    <div class="meta-date text-muted">
-                                        <?php echo date("M d, Y", strtotime($row['created_at'])); ?>
-                                    </div>
-                                    <h3>
-                                        <a href="blog-details.php?id=<?php echo $row['id']; ?>">
-                                            <?php echo $row['title']; ?>
-                                        </a>
-                                    </h3>
-                                   
-                                    <a href="blog_details.php?id=<?php echo $row['id']; ?>" 
-                                       class="btn btn-outline-coffee btn-sm mt-2">
-                                       Read More
-                                    </a>
-                                </div>
-                            </article>
-                        </div>
-                    <?php } ?>
-                </div>
-
-                <!-- View All Articles Button -->
-                <div class="row mt-4">
-                    <div class="col text-center">
-                        <a href="all-blogs.php" class="btn btn-outline-coffee">Read All Articles</a>
-                    </div>
-                </div>
-
-            </div>
+        <!-- Section Header -->
+        <div class="section-header text-center mb-5">
+            <div class="title"><span>Read our articles</span></div>
+            <h2 class="section-title">Latest Articles</h2>
         </div>
+
+        <div class="row g-4">
+            <?php while($row = mysqli_fetch_assoc($blogs)) { ?>
+                <div class="col-md-4">
+                    <article class="blog-article card h-100 border-0 shadow-sm">
+                        <figure class="m-0">
+                            <img src="images/<?php echo $row['image']; ?>" 
+                                 alt="Article Image" 
+                                 class="img-fluid rounded-top" style="height:220px; object-fit:cover; width:100%;">
+                        </figure>
+                        <div class="post-item card-body d-flex flex-column">
+                            <div class="meta-date text-muted mb-2" style="font-size:0.85rem;">
+                                <?php echo date("M d, Y", strtotime($row['created_at'])); ?>
+                            </div>
+                            <h5 class="card-title mb-3">
+                                <a href="blog_details.php?id=<?php echo $row['id']; ?>" class="text-decoration-none text-dark">
+                                    <?php echo $row['title']; ?>
+                                </a>
+                            </h5>
+                            <div class="mt-auto text-center">
+                                <a href="blog_details.php?id=<?php echo $row['id']; ?>" 
+                                   class="btn btn-outline-coffee btn-sm">
+                                   Read More
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            <?php } ?>
+        </div>
+
+        <!-- View All Articles Button -->
+        
     </div>
 </section>
+
 
 <?php include('footer.php'); ?>
   </body>

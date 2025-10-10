@@ -99,8 +99,8 @@ $result = $stmt->get_result();
 .btn-outline-secondary:hover,
 .btn-coffee:hover,
 .btn-primary:hover {
-    background-color: #5a4400;
-    border-color: #5a4400;
+    background-color: #6d5200 ;
+    border-color: #6d5200 ;
     color: white;
 }
 

@@ -97,7 +97,7 @@ include('navtop.php');
                                     echo '<span class="badge bg-warning text-dark">Pending</span>';
                                     break;
                                 case 'approved':
-                                    echo '<span class="badge bg-info">Approved</span>';
+                                    echo '<span class="badge bg-success">Approved</span>';
                                     break;
                                 case 'rejected':
                                     echo '<span class="badge bg-danger">Rejected</span>';

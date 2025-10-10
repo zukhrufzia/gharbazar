@@ -8,19 +8,7 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'seller') {
 }
 
 $seller_id = $_SESSION['id'];
-// Total balance = sum of delivered orders minus total approved withdrawals
-$balance_query = mysqli_query($conn, "
-    SELECT 
-        COALESCE(SUM(oi.price * oi.quantity),0) 
-        - COALESCE((SELECT SUM(amount) FROM withdrawals WHERE seller_id=$seller_id AND status='approved'),0) AS total
-    FROM order_items oi
-    JOIN products p ON oi.product_id = p.id
-    WHERE p.seller_id = $seller_id
-      AND oi.seller_status='delivered'
-");
-$total_earning = mysqli_fetch_assoc($balance_query)['total'] ?? 0;
 
-$total_earning = mysqli_fetch_assoc($balance_query)['total'] ?? 0;
 
 // Fetch all orders for this seller
 $orders = mysqli_query($conn, "
@@ -40,13 +28,57 @@ $orders = mysqli_query($conn, "
 <title>My Orders - Seller</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
 <style>
-body { font-family: Arial,sans-serif; background:#f3f2ec; color:#333; }
-.content-card { background:#fff; border-radius:12px; padding:25px 20px; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
-h2 { text-align:center; font-size:1.8rem; font-weight:700; color:#222; margin-bottom:30px; border-bottom:2px solid #e0dcdc; padding-bottom:10px; }
-.table { width:100%; border-collapse: separate; border-spacing:0; border-radius:12px; overflow:hidden; }
-.table thead th { background-color:#856404; color:#fff; font-weight:600; padding:12px 15px; text-align:center; }
-.table tbody td { padding:12px 10px; text-align:center; vertical-align:middle; border-top:1px solid #e0e0e0; }
-.table tbody tr:hover { background-color:#f8f9fa; }
+     body {
+            background-color: #f3f2ec;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+        }
+
+        .content-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: none;
+            margin-top: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0dcdc;
+            padding-bottom: 10px;
+        }
+
+        .table {
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+             background-color:#6d5200;
+           
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        .table tbody td {
+            padding: 12px 10px;
+            text-align: center;
+            vertical-align: middle;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
 .badge { font-size:0.85rem; font-weight:600; padding:6px 12px; border-radius:20px; text-transform:capitalize; }
 .badge.bg-warning { background-color:#ffc107; color:#212529; }
 .badge.bg-info    { background-color:#17a2b8; color:#fff; }
@@ -56,16 +88,32 @@ h2 { text-align:center; font-size:1.8rem; font-weight:700; color:#222; margin-bo
 .btn-outline-success:hover { background-color:#28a745; color:#fff; }
 .btn-outline-danger:hover  { background-color:#dc3545; color:#fff; }
 .btn-outline-primary:hover { background-color:#007bff; color:#fff; }
+/* Responsive table (mobile view) */
+@media(max-width: 768px) {
+    .table thead { display: none; }
+    .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+    .table tr { margin-bottom: 15px; border:1px solid #ccc; border-radius:12px; padding:10px; }
+    .table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+    }
+    .table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+    }
+}
+
 </style>
 </head>
 <body>
 <?php include('navbar.php'); include('navtop.php'); ?>
-
-<div class="container my-4">
-    <div class="alert alert-info text-center">
-        Total Balance: <strong><?php echo number_format($total_earning); ?> PKR</strong>
-    </div>
-
+<div class="container">
     <div class="content-card">
         <h2>My Orders</h2>
         <div class="table-responsive">
@@ -89,13 +137,14 @@ h2 { text-align:center; font-size:1.8rem; font-weight:700; color:#222; margin-bo
                     $seller_status = strtolower(trim($row['seller_status']));
                 ?>
                     <tr>
-                        <td><?php echo $counter++; ?></td>
-                        <td><?php echo htmlspecialchars($row['product_name']); ?></td>
-                        <td><?php echo htmlspecialchars($row['customer_name']); ?></td>
-                        <td><?php echo $row['quantity']; ?></td>
-                        <td><?php echo number_format($row['price'] * $row['quantity']); ?> PKR</td>
-                        <td><?php echo date('d M, Y', strtotime($row['order_date'])); ?></td>
-                        <td>
+                        <td data-label="Order ID"><?php echo $counter++; ?></td>
+    <td data-label="Product"><?php echo htmlspecialchars($row['product_name']); ?></td>
+    <td data-label="Customer"><?php echo htmlspecialchars($row['customer_name']); ?></td>
+    <td data-label="Quantity"><?php echo $row['quantity']; ?></td>
+    <td data-label="Total Price"><?php echo number_format($row['price'] * $row['quantity']); ?> PKR</td>
+    <td data-label="Order Date"><?php echo date('d M, Y', strtotime($row['order_date'])); ?></td>
+    <td data-label="Status">
+                        
                             <?php 
                             if($admin_status == 'pending') echo '<span class="badge bg-warning">Wait for Admin</span>';
                             elseif($admin_status == 'approved') {
@@ -107,7 +156,7 @@ h2 { text-align:center; font-size:1.8rem; font-weight:700; color:#222; margin-bo
                             elseif($admin_status == 'rejected') echo '<span class="badge bg-danger">Rejected by Admin</span>';
                             ?>
                         </td>
-                        <td>
+                         <td data-label="Action">
                             <?php if($admin_status=='approved'): ?>
                                 <?php if($seller_status=='pending'): ?>
                                     <form method="POST" action="update_status.php" class="d-inline">
@@ -140,6 +189,7 @@ h2 { text-align:center; font-size:1.8rem; font-weight:700; color:#222; margin-bo
         </div>
     </div>
 </div>
+  
 
 <?php include('footer.php'); ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>

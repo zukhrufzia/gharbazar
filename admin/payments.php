@@ -50,6 +50,7 @@ $sellers_query = mysqli_query($conn, "
             transition: 0.3s ease-in-out;
         }
          .card-box h4{
+            
             color: #6d5200;
             font-size:20px;
              font-weight:500;

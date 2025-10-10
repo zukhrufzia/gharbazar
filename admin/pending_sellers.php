@@ -36,7 +36,7 @@ include('navbar.php');
         }
 
         .table thead th {
-            background-color: #5a4400;
+            background-color: #6d5200;
             color: #fff;
             border: none;
             text-align: center;
