@@ -19,6 +19,7 @@ include('navtop.php');
     <link rel="stylesheet" href="../icomoon/icomoon.css" />
     <link rel="stylesheet" href="../css/vendor.css" />
     <link rel="stylesheet" href="../css/style.css" />
+
     <style>
         body {
             background-color: #f3f2ec;
@@ -47,13 +48,12 @@ include('navtop.php');
 
         .table {
             width: 100%;
-            background: #fff;
             border-radius: 12px;
             overflow: hidden;
         }
 
         .table thead th {
-            background-color: #5a4400;
+            background-color:#6d5200; 
             color: #fff;
             font-weight: 600;
             padding: 12px 15px;
@@ -91,7 +91,7 @@ include('navtop.php');
             border: none;
         }
         .btn-primary:hover {
-            background-color: #5a4400;
+            background-color: #5b4600;
         }
 
         .btn-danger {
@@ -110,16 +110,42 @@ include('navtop.php');
             background-color: #146c43;
         }
 
-        /* Responsive table (mobile view) */
+        /* ✅ Mobile Responsive Table */
         @media(max-width: 768px) {
-            .table thead { display: none; }
-            .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
-            .table tr { margin-bottom: 15px; }
+            .table-responsive {
+                border: none;
+            }
+
+            .table thead {
+                display: none;
+            }
+
+            .table, .table tbody, .table tr, .table td {
+                display: block;
+                width: 100%;
+            }
+
+            .table tr {
+                margin-bottom: 15px;
+                background: #fff;
+                border-radius: 10px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+                padding: 10px;
+            }
+
             .table td {
                 text-align: right;
                 padding-left: 50%;
                 position: relative;
+                border: none;
+                border-bottom: 1px solid #eee;
+                font-size: 0.95rem;
             }
+
+            .table td:last-child {
+                border-bottom: none;
+            }
+
             .table td::before {
                 content: attr(data-label);
                 position: absolute;
@@ -127,6 +153,16 @@ include('navtop.php');
                 width: 45%;
                 text-align: left;
                 font-weight: 600;
+                color: #555;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .btn-sm {
+                font-size: 0.8rem;
+                padding: 5px 8px;
             }
         }
     </style>
@@ -135,6 +171,7 @@ include('navtop.php');
 <div class="container">
     <div class="content-card">
         <h2>Sellers List</h2>
+
         <div class="table-responsive">
             <table class="table align-middle">
                 <thead>
@@ -149,40 +186,52 @@ include('navtop.php');
                     </tr>
                 </thead>
                 <tbody>
-                <?php 
-                $result = mysqli_query($conn, "SELECT * FROM users WHERE role='seller'");
-                $i=1;
-                while($row = mysqli_fetch_assoc($result)){ ?>
-                    <tr>
-                        <td data-label="ID"><?= $i++ ?></td>
-                        <td data-label="Seller Name"><?= htmlspecialchars($row['name']) ?></td>
-                        <td data-label="Email"><?= htmlspecialchars($row['email']) ?></td>
-                        <td data-label="Shop Name"><?= htmlspecialchars($row['shop_name']) ?></td>
-                        <td data-label="Joined"><?= date('d M Y', strtotime($row['created_at'])) ?></td>
-                        <td data-label="Status">
-                            <?php if($row['status'] == 'approved'): ?>
-                                <span class="badge bg-success">Active</span>
+              <?php 
+$result = mysqli_query($conn, "SELECT * FROM users WHERE role='seller'");
+$i = 1;
+while($row = mysqli_fetch_assoc($result)){ ?>
+    <tr>
+        <td data-label="ID"><?= $i++ ?></td>
+        <td data-label="Seller Name"><?= htmlspecialchars($row['name']) ?></td>
+        <td data-label="Email"><?= htmlspecialchars($row['email']) ?></td>
+        <td data-label="Shop Name"><?= htmlspecialchars($row['shop_name']) ?></td>
+        <td data-label="Joined"><?= date('d M Y', strtotime($row['created_at'])) ?></td>
+        
+        <td data-label="Status">
+                                      <?php if($row['status'] == 'approved'): ?>
+                                <span class="badge bg-success">Approved</span>
                             <?php elseif($row['status'] == 'pending'): ?>
                                 <span class="badge bg-warning text-dark">Pending</span>
+                            <?php elseif($row['status'] == 'blocked'): ?>
+                                <span class="badge bg-dark">Blocked</span>
                             <?php else: ?>
-                                <span class="badge bg-danger">Blocked</span>
+                                <span class="badge bg-danger">Rejected</span>
                             <?php endif; ?>
-                        </td>
-<td data-label="Actions">
-    <a href="pending_sellers.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-primary">View</a>
-    <?php if($row['status'] == 'pending'): ?>
+        </td>
+
+        <td data-label="Actions">
+            <a href="pending_sellers.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-primary">View</a>
+ <?php if($row['status'] == 'pending'): ?>
         <a href="approve_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Approve</a>
         <a href="reject_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Reject</a>
     <?php elseif($row['status'] == 'approved'): ?>
-        <a href="block_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Block</a>
+        <a href="reject_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger">Reject</a>
+        <a href="block_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-warning">Block</a>
     <?php elseif($row['status'] == 'blocked'): ?>
         <a href="unblock_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Unblock</a>
+    <?php elseif($row['status'] == 'rejected'): ?>
+        <a href="approve_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-success">Approve</a>
     <?php endif; ?>
-    <a href="delete_seller.php?id=<?= $row['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this seller?');">Delete</a>
-</td>
 
-                    </tr>
-                <?php } ?>
+            <a href="delete_seller.php?id=<?= $row['id'] ?>" 
+               class="btn btn-sm btn-danger" 
+               onclick="return confirm('Are you sure you want to delete this seller?');">
+               Delete
+            </a>
+        </td>
+    </tr>
+<?php } ?>
+
                 </tbody>
             </table>
         </div>

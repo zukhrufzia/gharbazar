@@ -17,12 +17,15 @@ $buyer = mysqli_fetch_assoc($query);
 
 // Update Process
 if (isset($_POST['update_profile'])) {
-    $name = $_POST['name'];
-    $email = $_POST['email'];
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
 
     if (!empty($password)) {
-        $update = mysqli_query($conn, "UPDATE users SET name='$name', email='$email', password='$password' WHERE id='$buyer_id'");
+        // Password hash karo
+        $hashed = password_hash($password, PASSWORD_DEFAULT);
+
+        $update = mysqli_query($conn, "UPDATE users SET name='$name', email='$email', password='$hashed' WHERE id='$buyer_id'");
     } else {
         $update = mysqli_query($conn, "UPDATE users SET name='$name', email='$email' WHERE id='$buyer_id'");
     }
@@ -33,8 +36,8 @@ if (isset($_POST['update_profile'])) {
         echo "<script>alert('Failed to update profile');</script>";
     }
 }
-?>
 
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -45,49 +48,16 @@ if (isset($_POST['update_profile'])) {
     <link rel="stylesheet" href="../css/vendor.css" />
     <link rel="stylesheet" href="../css/style.css" />
 
-  <style>
-        body {
-            background-color: #f8f9fa;
-        }
-        .profile-card {
-            max-width: 600px;
-            margin: auto;
-            border-radius: 20px;
-            background: #fff;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            transition: transform 0.3s ease;
-        }
-        .profile-card:hover {
-            transform: translateY(-5px);
-        }
-        .profile-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #222;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .form-label {
-            font-weight: 500;
-            color: #444;
-        }
-        .form-control {
-            border-radius: 10px;
-            padding: 10px;
-        }
-        .btn-custom {
-            border-radius: 10px;
-            font-weight: 500;
-            padding: 10px 20px;
-        }
-        .btn-dark {
-            background-color: #222;
-            border: none;
-        }
-        .btn-dark:hover {
-            background-color: #000;
-        }
+    <style>
+        body { background-color: #f8f9fa; }
+        .profile-card { max-width: 600px; margin: auto; border-radius: 20px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 30px; transition: transform 0.3s ease; }
+        .profile-card:hover { transform: translateY(-5px); }
+        .profile-title { font-size: 1.8rem; font-weight: 700; color: #222; text-align: center; margin-bottom: 20px; }
+        .form-label { font-weight: 500; color: #444; }
+        .form-control { border-radius: 10px; padding: 10px; }
+        .btn-custom { border-radius: 10px; font-weight: 500; padding: 10px 20px; }
+        .btn-dark { background-color: #222; border: none; }
+        .btn-dark:hover { background-color: #000; }
     </style>
 </head>
 <body>

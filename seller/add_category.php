@@ -69,19 +69,24 @@ if (isset($_POST['add_category'])) {
             border-color: #0d6efd;
             box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
         }
-        .btn-dark {
-            background-color: #343a40;
-            border-color: #343a40;
-            font-weight: 600;
-            border-radius: 25px;
-            padding: 10px 0;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-        }
-        .btn-dark:hover {
-             background-color: #856404;
-           border-color:#856404;
-        }
+      .btn-outline-dark{
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;    
+     border-color:#C5A992 !important;
+      border-radius: 25px;
+      font-weight: 600;
+      padding: 10px 25px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
+}
     </style>
 </head>
 <body>
@@ -99,7 +104,7 @@ if (isset($_POST['add_category'])) {
                 <input type="text" id="category_name" name="category_name" class="form-control" placeholder="Enter category name" required>
             </div>
             <div class="d-grid">
-                <button type="submit" name="add_category" class="btn btn-dark">Add Category</button>
+                <button type="submit" name="add_category" class="btn btn-outline-dark">Add Category</button>
             </div>
         </form>
 

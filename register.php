@@ -68,7 +68,7 @@ if (isset($_POST['register'])) {
   <link rel="stylesheet" type="text/css" href="icomoon/icomoon.css" />
   <link rel="stylesheet" type="text/css" href="css/vendor.css" />
   <link rel="stylesheet" type="text/css" href="css/style.css" />
-  <link rel="stylesheet" type="text/css" href="style.css" />
+ 
 
   <style>
 
@@ -91,13 +91,7 @@ if (isset($_POST['register'])) {
       margin: 0 auto;
     }
 
-    /* form h2 {
-      font-weight: 700;
-      font-size: 2rem;
-      color: #4b3e00;
-      text-align: center;
-      margin-bottom: 30px;
-    } */
+  
        form h2 {
             text-align: center;
             font-size: 1.8rem;
@@ -110,7 +104,7 @@ if (isset($_POST['register'])) {
 
     label.form-label {
       font-weight: 600;
-      color: #4b3e00;
+      color: #222;
     }
 
     .form-control {
@@ -126,8 +120,9 @@ if (isset($_POST['register'])) {
       outline: none;
     }
 
-    .btn-dark {
-      background-color:black;
+ .btn-outline-coffee{
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;    
       border: none;
       border-radius: 25px;
       font-weight: 600;
@@ -135,20 +130,24 @@ if (isset($_POST['register'])) {
       width: 100%;
       transition: background-color 0.3s ease;
     }
-
-     .btn-dark:hover {
-      background-color: #4b3e00;
-    } 
+    
+.btn-outline-coffee:hover,
+.btn-outline-coffee:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
+}
 
     p.mt-3.text-dark {
       text-align: center;
       font-weight: 500;
-      color: #4b3e00;
+      color: #6d5200;
       margin-top: 20px;
     }
 
     p.mt-3.text-dark a {
-      color: #d2a100;
+      color: #6d5200;
       font-weight: 700;
       text-decoration: none;
       transition: color 0.3s ease;
@@ -205,31 +204,8 @@ if (isset($_POST['register'])) {
     <label for="shop_name" class="form-label">Shop Name</label>
     <input type="text" id="shop_name" name="shop_name" class="form-control" />
   </div>
-<!-- <div class="mb-4" id="shop_category_div" style="display:none;">
-  <label for="shop_category" class="form-label">Shop Category</label>
-  <select id="shop_category" name="shop_category" class="form-control">
-    <option value="">-- Select Shop Category --</option>
-    <option value="Clothes">Clothes</option>
-    <option value="Jewelry">Jewelry</option>
-    <option value="Electronics">Electronics</option>
-    <option value="Handicrafts">Handicrafts</option>
-     <option value="Homedecor">Home Decor</option>
-      <option value="Food and Snacks">Food and Snacks</option>
-  </select>
-</div>
 
-<div class="mb-4" id="second_hand_div" style="display:none;">
-  <label class="form-label">Do you sell second-hand or old items?</label><br/>
-  <div class="form-check form-check-inline">
-    <input class="form-check-input" type="radio" name="second_hand" id="second_hand_yes" value="yes">
-    <label class="form-check-label" for="second_hand_yes">Yes</label>
-  </div>
-  <div class="form-check form-check-inline">
-    <input class="form-check-input" type="radio" name="second_hand" id="second_hand_no" value="no" checked>
-    <label class="form-check-label" for="second_hand_no">No</label>
-  </div>
-</div> -->
-          <button type="submit" name="register" class="btn btn-dark">Register</button>
+          <button type="submit" name="register" class="btn-outline-coffee">Register</button>
 
           <p class="mt-3 text-dark">
             Already registered? 

@@ -13,8 +13,17 @@ include('navtop.php');
 
 if(isset($_GET['id'])) {
     $product_id = $_GET['id'];
-    $product_query = mysqli_query($conn, "SELECT * FROM products WHERE id = '$product_id'");
-    $product = mysqli_fetch_assoc($product_query);
+  $product_query = mysqli_query($conn, "
+    SELECT p.*, 
+           c.category_name AS category, 
+           s.subcategory_name AS subcategory
+    FROM products p
+    LEFT JOIN categories c ON p.category_id = c.id
+    LEFT JOIN subcategories s ON p.subcategory_id = s.id
+    WHERE p.id = '$product_id'
+");
+$product = mysqli_fetch_assoc($product_query);
+
 
     if(!$product) {
         echo "<h3 class='text-center mt-5'>Product not found.</h3>";

@@ -117,7 +117,7 @@ body { font-family: 'Arial', sans-serif; background-color: #F3F2EC; }
 .dashboard-card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
 .dashboard-card h5 { font-size: 1rem; margin-bottom: 8px; text-transform: uppercase; font-weight: 600; color: #444; }
 .dashboard-card h3, .big-number { font-weight: bold; font-size: 1.8rem; color: #000; }
-.card-icon { font-size: 40px; color: #856404; margin-bottom: 10px; }
+.card-icon { font-size: 40px; color: #6d5200; margin-bottom: 10px; }
 .dashboard-heading { text-align: center; margin-bottom: 40px; font-weight: bold; font-size: 2rem; color: #222; border-bottom: 2px solid #e0dcdc; padding-bottom: 10px; }
 </style>
 </head>
@@ -177,7 +177,7 @@ body { font-family: 'Arial', sans-serif; background-color: #F3F2EC; }
         </div>
     </div>
 </div>
-
+</div>
 <script>
 new Chart(document.getElementById('salesChart'), {
     type: 'line',
@@ -186,7 +186,7 @@ new Chart(document.getElementById('salesChart'), {
         datasets: [{
             label: 'Sales (PKR)',
             data: <?= json_encode($sales) ?>,
-            borderColor: '#856404',
+            borderColor: '#6d5200',
             backgroundColor: 'rgba(133,100,4,0.2)',
             fill: true,
             tension: 0.3
@@ -202,7 +202,7 @@ new Chart(document.getElementById('categoriesChart'), {
         datasets: [{
             label: 'Sales',
             data: <?= json_encode($category_sales) ?>,
-            backgroundColor: '#856404',
+            backgroundColor: '#6d5200',
             borderRadius: 8
         }]
     },

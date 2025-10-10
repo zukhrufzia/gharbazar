@@ -54,11 +54,34 @@ foreach ($all_products as $row) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css" />
     <style>
-        .tabs { list-style:none; padding:0; margin:0 0 1rem; display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; }
-        .tab { cursor:pointer; padding:8px 14px; border-radius:20px; background:#eee; font-weight:600; }
-        .tab.active { background:#6d5200; color: #fff; }
-        [data-tab-content] { display:none; }
-        [data-tab-content].active { display:block; }
+   /* Category Tabs */
+.tabs {
+    list-style:none;
+    padding:0;
+    margin:0 0 1rem;
+    display:flex;
+    gap:.5rem;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.tab {
+    cursor:pointer;
+    padding:10px 18px;
+    border-radius:25px;
+    background:#f0f0f0;
+    font-weight:600;
+    transition: all 0.3s ease;
+}
+.tab:hover {
+    background:#856404;
+    color:#fff;
+}
+.tab.active {
+    background:#6d5200;
+    color:#fff;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
         .add-to-cart-link {
             display:inline-block; text-decoration:none; background:#856404; color:#fff;
             padding:8px 15px; border-radius:5px; border:none; cursor:pointer; transition:.3s;
@@ -68,7 +91,43 @@ foreach ($all_products as $row) {
         .add-to-cart-link:hover { background:#6d5200; }
         .product-item { transition:.2s; }
         .product-item:hover { transform:translateY(-5px); box-shadow:0 6px 16px rgba(0,0,0,0.1); }
-    </style>
+/* Subcategory pills */
+.sub-filter {
+      display: inline-flex;
+       align-items: center;
+    transition: all 0.3s ease;
+     padding: 6px 12px;
+    font-weight: 500;
+    border-radius: 50px;
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important; 
+    text-decoration: none;
+}
+.sub-filter:hover {
+    transform: scale(1.05);
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+}
+.sub-filter.active {
+    background-color:  #C5A992 !important;
+    color: #fff !important;
+    border-color:  #C5A992 !important;
+}
+
+
+
+
+.btn-outline-coffee:hover,
+.btn-outline-coffee:focus {
+      background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: scale(1.05); /* small zoom effect */
+}
+
+
+   </style>
 </head>
 <body>
 
@@ -87,83 +146,86 @@ foreach ($all_products as $row) {
                 <?php else : ?>
 
                 <!-- Category Tabs -->
-                <ul class="tabs">
-                    <?php
-                    $first = true;
-                    foreach ($categories as $cat) {
-                        $active = $first ? 'active' : '';
-                        $id = sanitize_id($cat);
-                        echo '<li class="tab '.$active.'" data-tab-target="#cat-'.$id.'">'.htmlspecialchars($cat).'</li>';
-                        $first = false;
-                    }
-                    ?>
-                </ul>
+           <!-- Category Tabs -->
+<ul class="tabs">
+    <?php
+    $first = true;
+    foreach ($categories as $cat) {
+        $active = $first ? 'active' : '';
+        $id = sanitize_id($cat);
+        echo '<li class="tab '.$active.'" data-tab-target="#cat-'.$id.'">'.htmlspecialchars($cat).'</li>';
+        $first = false;
+    }
+    ?>
+</ul>
+    <!-- Tab Content -->
+<div class="tab-content">
+<?php
+$first = true;
+foreach ($categories as $cat) {
+    $active = $first ? 'active' : '';
+    $id = sanitize_id($cat);
 
-                <!-- Tab Content -->
-                <div class="tab-content">
-                    <?php
-                    $first = true;
-                    foreach ($categories as $cat) {
-                        $active = $first ? 'active' : '';
-                        $id = sanitize_id($cat);
+    echo '<div id="cat-'.$id.'" data-tab-content class="'.$active.'">';
 
-                        echo '<div id="cat-'.$id.'" data-tab-content class="'.$active.'">';
+    // Subcategory buttons as pills
+    $subcategories = array_unique(array_column($products_by_cat[$cat], 'subcategory_name'));
+    if (!empty($subcategories)) {
+        echo '<div class="mb-3 text-center">';
+        echo '<button class="btn btn-sm btn-outline-coffee m-1 sub-filter rounded-pill px-3 py-1 active" data-sub="all">All</button>';
+        foreach ($subcategories as $sub) {
+            if ($sub !== '') {
+                $sid = sanitize_id($sub);
+                echo '<button class="btn btn-sm btn-outline-primary m-1 sub-filter rounded-pill px-3 py-1" data-sub="'.$sid.'">'.htmlspecialchars($sub).'</button>';
+            }
+        }
+        echo '</div>';
+    }
 
-                        // Subcategory buttons
-                        $subcategories = array_unique(array_column($products_by_cat[$cat], 'subcategory_name'));
-                        if (!empty($subcategories)) {
-                            echo '<div class="mb-3 text-center">';
-                            foreach ($subcategories as $sub) {
-                                if ($sub !== '') {
-                                    $sid = sanitize_id($sub);
-                                    echo '<button class="btn btn-sm btn-outline-primary m-1 sub-filter" data-sub="'.$sid.'">'.htmlspecialchars($sub).'</button>';
-                                }
-                            }
-                            echo '</div>';
-                        }
+    echo '<div class="row g-4">';
+    foreach ($products_by_cat[$cat] as $row) {
+        $name  = htmlspecialchars($row['name']);
+        $desc  = htmlspecialchars(substr((string)$row['description'], 0, 60));
+        $price = number_format((float)$row['price']);
+        $sub   = htmlspecialchars($row['subcategory_name']);
+        $sid   = sanitize_id($sub);
+        $imgPath = "../images/".($row['image'] ?? '');
+        if (empty($row['image']) || !file_exists($imgPath)) {
+            $imgPath = "../images/placeholder.png";
+        }
 
-                        echo '<div class="row g-4">';
-                        if (!empty($products_by_cat[$cat])) {
-                            foreach ($products_by_cat[$cat] as $row) {
-                                $name  = htmlspecialchars($row['name']);
-                                $desc  = htmlspecialchars(substr((string)$row['description'], 0, 60));
-                                $price = number_format((float)$row['price']);
-                                $sub   = htmlspecialchars($row['subcategory_name']);
-                                $sid   = sanitize_id($sub);
-                                $imgPath = "../images/".($row['image'] ?? '');
-                                if (empty($row['image']) || !file_exists($imgPath)) {
-                                    $imgPath = "../images/placeholder.png";
-                                }
+        echo '
+     <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-sub="'.$sid.'">
+    <div class="product-item h-100 d-flex flex-column position-relative border rounded shadow-sm">
+        <figure class="product-style position-relative mb-0">
+            <img src="'.$imgPath.'" alt="'.$name.'" style="height:220px; object-fit:cover; width:100%;">
 
-                                echo '
-                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-sub="'.$sid.'">
-                                    <div class="product-item h-100 d-flex flex-column position-relative border rounded shadow-sm">
-                                        <figure class="product-style position-relative mb-0">
-                                            <img src="'.$imgPath.'" alt="'.$name.'" style="height:220px; object-fit:cover; width:100%;">
-                                            <form action="'.(isset($_SESSION['id']) && $_SESSION['role'] === 'buyer' ? 'add-to-cart.php' : 'login.php').'" method="POST" style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%);">
-                                                <input type="hidden" name="id" value="'.$row['id'].'">
-                                                <button type="submit" class="add-to-cart-link">Add to Cart</button>
-                                            </form>
-                                        </figure>
-                                        <figcaption class="d-flex flex-column flex-grow-1 p-2">
-                                            <h5 class="mb-1">'.$name.'</h5>
-                                            <p class="mb-1 text-muted">'.$sub.'</p>
-                                            <p class="mb-2 flex-grow-1">'.$desc.'...</p>
-                                            <div class="item-price fw-bold mb-2">Rs '.$price.'</div>
-                                            <a href="product-details.php?id='.$row['id'].'" class="btn btn-outline-secondary btn-sm mt-auto w-100">View Details</a>
-                                        </figcaption>
-                                    </div>
-                                </div>';
-                            }
-                        } else {
-                            echo '<p class="text-center">No products available in this category.</p>';
-                        }
+            <!-- ✅ Condition Badge (only one, top-left) -->
+            <span class="badge '.($row['condition']==='New'?'bg-dark':'bg-warning text-dark').' position-absolute top-0 start-0 m-2 p-2">'.htmlspecialchars($row['condition']).'</span>
 
-                        echo '</div></div>';
-                        $first = false;
-                    }
-                    ?>
-                </div>
+            <!-- Add to Cart -->
+            <form action="'.(isset($_SESSION['id']) && $_SESSION['role'] === 'buyer' ? 'add-to-cart.php' : 'login.php').'" method="POST" style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%);">
+                <input type="hidden" name="id" value="'.$row['id'].'">
+                <button type="submit" class="add-to-cart-link">Add to Cart</button>
+            </form>
+        </figure>
+
+        <figcaption class="d-flex flex-column flex-grow-1 p-2 text-center">
+         <p class="mb-1 fw-semibold text-dark">'.$sub.'</p>
+            <h5 class="mb-1">'.$name.'</h5>
+            <div class="item-price fw-bold mb-1">Rs '.$price.'</div>
+            <a href="product-details.php?id='.$row['id'].'" class="btn btn-outline-coffee  btn-sm mt-auto w-50 d-block mx-auto">View Details</a>
+        </figcaption>
+    </div>
+</div>
+';
+    }
+
+    echo '</div></div>';
+    $first = false;
+}
+?>
+</div>
                 <?php endif; ?>
 
             </div>
@@ -188,13 +250,18 @@ tabs.forEach(tab => {
 // Subcategory filter
 document.querySelectorAll(".sub-filter").forEach(btn => {
     btn.addEventListener("click", () => {
-        const sub = btn.dataset.sub;
         const container = btn.closest("[data-tab-content]");
+        // Toggle active class
+        container.querySelectorAll(".sub-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const sub = btn.dataset.sub;
         container.querySelectorAll(".product-card").forEach(card => {
-            card.style.display = (sub === card.dataset.sub) ? "block" : "none";
+            card.style.display = (sub === 'all' || sub === card.dataset.sub) ? "block" : "none";
         });
     });
 });
+
 </script>
 </body>
 </html>

@@ -18,9 +18,12 @@ if (isset($_POST['update_profile'])) {
     $name = $_POST['name'];
     $email = $_POST['email'];
     $password = $_POST['password'];
-
+ 
     if (!empty($password)) {
-        $update = mysqli_query($conn, "UPDATE users SET name='$name', email='$email', password='$password' WHERE id='$seller_id'");
+        // Password hash karo
+        $hashed = password_hash($password, PASSWORD_DEFAULT);
+
+        $update = mysqli_query($conn, "UPDATE users SET name='$name', email='$email', password='$hashed' WHERE id='$seller_id'");
     } else {
         $update = mysqli_query($conn, "UPDATE users SET name='$name', email='$email' WHERE id='$seller_id'");
     }
@@ -32,7 +35,6 @@ if (isset($_POST['update_profile'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>

@@ -14,7 +14,7 @@ $seller = mysqli_fetch_assoc($query);
 $product_count_query = mysqli_query($conn, "SELECT COUNT(*) AS total FROM products WHERE seller_id = '$seller_id'");
 $product_count = mysqli_fetch_assoc($product_count_query)['total'];
 
-$booking_count_query = mysqli_query($conn, "SELECT COUNT(*) AS total FROM bookings WHERE seller_id = '$seller_id'");
+$booking_count_query = mysqli_query($conn, "SELECT COUNT(*) AS total FROM order_items WHERE seller_id = '$seller_id'");
 $booking_count = mysqli_fetch_assoc($booking_count_query)['total'];
 ?>
 
@@ -91,9 +91,9 @@ $booking_count = mysqli_fetch_assoc($booking_count_query)['total'];
 
 .btn-outline-coffee:hover,
 .btn-outline-coffee:focus {
-    background-color: #4b3e00 !important;   /* coffee background */
+    background-color: #6d5200 !important;   /* coffee background */
     color: #fff !important;                 /* white text */
-    border-color: #4b3e00;
+    border-color: #6d5200;
 }
 
     
@@ -114,7 +114,7 @@ include('navtop.php');
             <p><strong>Role:</strong> <?php echo ucfirst(htmlspecialchars($seller['role'])); ?></p>
             <p><strong>Member Since:</strong> <?php echo date('F d, Y', strtotime($seller['created_at'])); ?></p>
             <p><strong>Total Products:</strong> <?php echo $product_count; ?></p>
-            <p><strong>Bookings Received:</strong> <?php echo $booking_count; ?></p>
+            <p><strong>Orders Received:</strong> <?php echo $booking_count; ?></p>
         </div>
         <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
             <a href="update-profile.php" class="btn btn-dark btn-custom">Update Profile</a>

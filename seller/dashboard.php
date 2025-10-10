@@ -113,7 +113,7 @@ $recent_orders = mysqli_query($conn, "
     }
     .card-icon {
         font-size: 40px;
-        color: #856404;
+        color: #6d5200;
         margin-bottom: 10px;
     }
     .dashboard-heading {
@@ -132,8 +132,8 @@ $recent_orders = mysqli_query($conn, "
     margin-top: 30px !important;
 }
 .btn-group-center .btn.btn-primary:hover {
-    background-color: #856404 !important;
-    border-color: #856404 !important;
+    background-color: #6d5200 !important;
+    border-color: #6d5200 !important;
 }
 .btn-group-center .btn.btn-success:hover {
     background-color: black !important;
@@ -158,7 +158,7 @@ $recent_orders = mysqli_query($conn, "
 
 /* Table Head */
 .table thead th {
-    background-color: #856404;
+    background-color: #6d5200;
     color: #fff;
     text-transform: uppercase;
     font-weight: 600;
@@ -217,6 +217,35 @@ $recent_orders = mysqli_query($conn, "
     border-radius: 20px;
     display: inline-block;
 }
+
+/* Mobile-friendly table (card view) */
+@media(max-width: 768px) {
+    .table thead { display: none; }
+    .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+    .table tr { 
+        margin-bottom: 15px; 
+        border: 1px solid #ccc; 
+        border-radius: 12px; 
+        padding: 10px; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border-top: none;
+    }
+    .table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+}
+
 
   </style>
       <!-- FontAwesome for icons -->
@@ -316,12 +345,30 @@ include('navtop.php');
             }
         ?>
         <tr>
-            <td><?= $counter++; ?></td> <!-- Sequential Number -->
-            <td><?= htmlspecialchars($row['product_name']) ?></td>
-            <td><?= $row['quantity'] ?></td>
-            <td>Rs <?= number_format($row['price'] * $row['quantity']) ?></td>
-            <td><?= $status_text ?></td>
-            <td><?= date('d-m-Y', strtotime($row['order_date'])) ?></td>
+          
+    <td data-label="Order ID"><?= $counter++; ?></td>
+    <td data-label="Product"><?= htmlspecialchars($row['product_name']) ?></td>
+    <td data-label="Quantity"><?= $row['quantity'] ?></td>
+    <td data-label="Total Price">Rs <?= number_format($row['price'] * $row['quantity']) ?></td>
+  <td data-label="Status">
+    <?php 
+        $status_class = '';
+
+        if ($status_text == "Pending" || $status_text == "Waiting for Admin Approval") {
+            $status_class = 'status-pending';
+        } elseif ($status_text == "In Process") {
+            $status_class = 'status-inprocess';
+        } elseif ($status_text == "Completed") {
+            $status_class = 'status-completed';
+        } elseif ($status_text == "Rejected" || $status_text == "Rejected by Admin") {
+            $status_class = 'status-rejected';
+        }
+    ?>
+    <span class="<?= $status_class ?>"><?= $status_text ?></span>
+</td>
+
+    <td data-label="Order Date"><?= date('d-m-Y', strtotime($row['order_date'])) ?></td>
+
         </tr>
     <?php endwhile; ?>
 <?php else: ?>
@@ -336,15 +383,24 @@ include('navtop.php');
   </div>
 </div>
 
-    <!-- Quick Action Buttons -->
-   <div class="btn-group-center" style="display:flex; justify-content:center; gap:15px; margin-top:30px;">
+<!-- Quick Action Buttons -->
+<div class="container text-center my-4">
+  <div class="d-flex flex-wrap justify-content-center gap-3">
 
-        <a href="products.php" class="btn btn-primary btn-lg">Products</a>
-        <a href="orders.php" class="btn btn-success btn-lg">My Orders</a>
-        <a href="../logout.php" class="btn btn-danger btn-lg">Logout</a>
-    </div>
+    <a href="products.php" class="btn btn-primary btn-lg px-4 py-2">
+      Products
+    </a>
+
+    <a href="orders.php" class="btn btn-success btn-lg px-4 py-2">
+      My Orders
+    </a>
+
+    <a href="../logout.php" class="btn btn-danger btn-lg px-4 py-2">
+      Logout
+    </a>
+
+  </div>
 </div>
-
 
 <?php include('footer.php'); ?>
 </body>

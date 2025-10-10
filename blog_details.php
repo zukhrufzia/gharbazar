@@ -1,12 +1,25 @@
 <?php
-include('header.php');
+include('navbar.php');
 include('conn.php');
 
 $id = $_GET['id'];
 $blog = mysqli_query($conn, "SELECT * FROM blogs WHERE id=$id");
 $row = mysqli_fetch_assoc($blog);
 ?>
-<style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" type="text/css" href="css/normalize.css" />
+  <link rel="stylesheet" type="text/css" href="icomoon/icomoon.css" />
+  <link rel="stylesheet" type="text/css" href="css/vendor.css" />
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <style>
 
 .description-content h5 {
     font-weight: 600;
@@ -21,6 +34,11 @@ $row = mysqli_fetch_assoc($blog);
 
 
 </style>
+
+</head>
+<body>
+    
+
 
 <section id="blog-details" class="leaf-pattern-overlay py-5 my-4">
     <div class="corner-pattern-overlay"></div>
@@ -90,3 +108,5 @@ if (!empty($desc)) {
 </section>
 
 <?php include('footer.php'); ?>
+</body>
+</html>

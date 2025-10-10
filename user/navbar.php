@@ -114,6 +114,7 @@ if(isset($_SESSION['id']) && $_SESSION['role'] === 'buyer') {
                             <li class="menu-item"><a class="nav-link" href="dashboard.php">Dashboard</a></li>
                             <li class="menu-item"><a class="nav-link" href="products.php">My Products</a></li>
                             <li class="menu-item"><a class="nav-link" href="orders.php">Orders</a></li>
+                             <li class="menu-item"><a class="nav-link" href="feedback.php">Feedback</a></li>
                             <li class="menu-item">
                                 <a class="nav-link position-relative" href="cart.php">
                                     <i class="fa-solid fa-cart-shopping"></i>

@@ -1,4 +1,4 @@
-<?php include('header.php'); ?>
+<?php include('navbar.php'); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,13 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About Us - GharBazaar</title>
 
- 
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link rel="stylesheet" type="text/css" href="css/normalize.css" />
   <link rel="stylesheet" type="text/css" href="icomoon/icomoon.css" />
   <link rel="stylesheet" type="text/css" href="css/vendor.css" />
   <link rel="stylesheet" type="text/css" href="css/style.css" />
-  <!-- <link rel="stylesheet" type="text/css" href="style.css" /> -->
 
   <style>
     body {
@@ -23,7 +22,7 @@
     #contact {
       padding-top: 90px;
       padding-bottom: 90px;
-      background-color: #f7f5f0;
+   
     }
 
     .contact-info {
@@ -97,22 +96,24 @@
       outline: none;
     }
 
- 
-
-  
-   .btn-dark {
-            background-color: #343a40;
-            border-color: #343a40;
-            font-weight: 600;
-            border-radius: 25px;
-            padding: 10px 30px;
-            width: 100%;
-            transition: background-color 0.3s ease;
-        }
-        .btn-dark:hover {
-             background-color: #856404;
-           border-color:#856404;
-        }
+  .btn-outline-coffee{
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;    
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      padding: 10px 25px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    
+.btn-outline-coffee:hover,
+.btn-outline-coffee:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
+}
     .text-muted {
          color: #222; !important;
       font-weight: 600;
@@ -140,10 +141,16 @@
         padding: 30px 20px;
       }
     }
+
+
+
+    
   </style>
 </head>
 
 <body>
+
+
 
 <section id="contact">
   <div class="container">
@@ -162,9 +169,9 @@
           <h3>Let's Talk</h3>
           <p>We're here to help you. Reach out to us via phone, email or the form.</p>
           <ul>
-            <li><strong>📍 Address:</strong> 1234 Book Street, Karachi</li>
-            <li><strong>📞 Phone:</strong> +92 300 1234567</li>
-            <li><strong>📧 Email:</strong> info@yourdomain.com</li>
+            <li><strong><i class="fas fa-map-marker-alt"></i>Address:</strong>Karachi, Pakistan</li>
+            <li><strong><i class="fas fa-phone-alt"></i> Phone:</strong> +92 300 1234567</li>
+            <li><strong><i class="fas fa-envelope"></i> Email:</strong> support@gharbazaar.com</li>
           </ul>
         </div>
       </div>
@@ -194,7 +201,7 @@
             <textarea id="message" name="message" rows="5" class="form-control" required></textarea>
           </div>
 
-          <button type="submit" name="save" class="btn btn-dark px-4">Send Message</button>
+          <button type="submit" name="save" class="btn-outline-coffee px-4">Send Message</button>
         </form>
       </div>
     </div>

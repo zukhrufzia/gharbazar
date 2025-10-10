@@ -16,9 +16,8 @@ if(isset($_POST['add_product'])) {
     $name = $_POST['name'];
     $description = $_POST['description'];
     $price = $_POST['price'];
-
-    $category = $_POST['category'];
-    $subcategory = isset($_POST['subcategory']) ? $_POST['subcategory'] : NULL;
+    $category = $_POST['category_id'];
+    $subcategory = !empty($_POST['subcategory_id']) ? $_POST['subcategory_id'] : NULL;
     $condition = $_POST['condition'];
     
     // Handle Image Upload
@@ -27,8 +26,12 @@ if(isset($_POST['add_product'])) {
     $upload_dir = "../images/";
     
     if(move_uploaded_file($image_tmp, $upload_dir . $image_name)) {
-        $query = "INSERT INTO products (seller_id, name, description, price, category, subcategory, image,status, condition_type) 
-                  VALUES ('$seller_id', '$name', '$description', '$price', '$category', '$subcategory', '$image_name','pending', '$condition')";
+     $query = "INSERT INTO products 
+    (seller_id, name, description, price, image, status, `condition`, category_id, subcategory_id) 
+    VALUES 
+    ('$seller_id', '$name', '$description', '$price', '$image_name', 'pending', '$condition', '$category', " . 
+    ($subcategory !== NULL ? "'$subcategory'" : "NULL") . ")";
+
         if(mysqli_query($conn, $query)) {
             echo "<script>alert('Product added successfully'); window.location.href='products.php';</script>";
         } else {
@@ -80,19 +83,24 @@ if(isset($_POST['add_product'])) {
             border-color: #0d6efd;
             box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
         }
-        .btn-dark {
-            background-color: #343a40;
-            border-color: #343a40;
-            font-weight: 600;
-            border-radius: 25px;
-            padding: 10px 0;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-        }
-        .btn-dark:hover {
-             background-color: #856404;
-           border-color:#856404;
-        }
+     .btn-outline-dark{
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;    
+     border-color:#C5A992 !important;
+      border-radius: 25px;
+      font-weight: 600;
+      padding: 10px 25px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
+}
         /* For subcategory select container spacing */
         #subcategoryDiv {
             margin-top: 1rem;
@@ -122,7 +130,7 @@ if(isset($_POST['add_product'])) {
 
             <div class="mb-3">
             <label>Category:</label>
-            <select id="categorySelect" name="category" class="form-select" required>
+            <select id="categorySelect" name="category_id" class="form-select" required>
                 <option value="" selected disabled>Select Category</option>
                 <?php
                 $catQuery = $conn->query("SELECT id, category_name FROM categories");
@@ -135,7 +143,7 @@ if(isset($_POST['add_product'])) {
 
         <div class="mb-3" id="subcategoryDiv" style="display:none;">
             <label>Subcategory:</label>
-            <select id="subcategorySelect" name="subcategory" class="form-select">
+            <select id="subcategorySelect" name="subcategory_id" class="form-select">
                 <option value="" selected disabled>Select Subcategory</option>
             </select>
             <div class="mt-2">
@@ -144,12 +152,10 @@ if(isset($_POST['add_product'])) {
             </div>
         </div>
             <div class="mb-3">
-                <label for="condition" class="form-label">Product Condition:</label>
-                <select id="condition" name="condition" class="form-select" required>
-                    <option value="" selected disabled>Select Condition</option>
-                    <option value="New">New</option>
-                    <option value="Second-hand">Second-hand</option>
-                </select>
+                <label>Product Condition:</label><br>
+<input class="form-check-input" type="radio" name="condition" value="new" checked> New
+<input class="form-check-input" type="radio" name="condition" value="second_hand"> Second Hand
+                
             </div>
 
             <div class="mb-3">
@@ -158,7 +164,7 @@ if(isset($_POST['add_product'])) {
             </div>
 
             <div class="d-grid">
-                <button type="submit" name="add_product" class="btn btn-dark">Add Product</button>
+                <button type="submit" name="add_product" class="btn btn-outline-dark">Add Product</button>
             </div>
         </form>
     </div>
@@ -184,24 +190,27 @@ $(document).ready(function(){
     });
 
     // Add new subcategory
-    $('#addSubcategoryBtn').click(function(){
-        let catId = $('#categorySelect').val();
-        let subName = $('#newSubcategory').val().trim();
-        if(catId && subName){
-            $.post('add_subcategory.php', {category_id: catId, subcategory_name: subName}, function(data){
-                if(data === 'success'){
-                    $('#subcategorySelect').append('<option value="'+subName+'" selected>'+subName+'</option>');
-                    $('#newSubcategory').val('');
-                } else if(data === 'exists'){
-                    alert('Subcategory already exists!');
-                } else {
-                    alert('Failed to add subcategory.');
-                }
-            });
-        } else {
-            alert('Please select category and enter subcategory name');
-        }
-    });
+$('#addSubcategoryBtn').click(function(){
+    let catId = $('#categorySelect').val();
+    let subName = $('#newSubcategory').val().trim();
+    if(catId && subName){
+        $.post('add_subcategory.php', {category_id: catId, subcategory_name: subName}, function(data){
+            if(data === 'exists'){
+                alert('Subcategory already exists!');
+            } else if(data === 'fail'){
+                alert('Failed to add subcategory.');
+            } else {
+                // data = new subcategory id
+              $('#subcategorySelect').append('<option value="'+data+'">'+subName+'</option>');
+$('#subcategorySelect').val(data).trigger('change'); // ensure selection
+$('#newSubcategory').val('');
+
+            }
+        });
+    } else {
+        alert('Please select category and enter subcategory name');
+    }
+});
 });
 </script>
 

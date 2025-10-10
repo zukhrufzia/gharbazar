@@ -61,14 +61,21 @@ while($row = $result->fetch_assoc()) {
         .container { margin-top: 30px; }
         h3 { text-align: center; font-size: 1.8rem; font-weight: 700; color: #222; margin-bottom: 30px; border-bottom: 2px solid #e0dcdc; padding-bottom: 10px; }
 
-        .order-card {
-            background: #fff;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-            transition: 0.3s ease-in-out;
-        }
+     .order-card {
+         background-color: #fff;
+    padding: 10px 15px; /* pehle zyada ho sakta tha */
+    margin-bottom: 15px; /* row spacing ka alternative */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+.order-card p {
+    margin-bottom: 5px; /* paragraphs ke beech ka space kam kare */
+}
+.order-card hr {
+    margin: 5px 0; /* hr ke top/bottom space kam kare */
+}
+
         .order-card:hover { transform: translateY(-5px); }
         .order-header { font-weight: 600; font-size: 1.1rem; color: #5a4400; margin-bottom: 15px; }
         .badge { font-size: 0.9rem; padding: 6px 12px; border-radius: 12px; }
@@ -91,7 +98,7 @@ while($row = $result->fetch_assoc()) {
 <div class="container">
     <h3>My Orders</h3>
     <?php if(count($orders) > 0): ?>
-        <div class="row g-4">
+        <div class="row g-2">
             <?php 
             $order_counter = 1; // numbering start
             foreach($orders as $order_id => $order): 

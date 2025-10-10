@@ -51,28 +51,30 @@ if (!isset($_SESSION)) {
     transform: scale(1.1);
 }
 /* Logout button */
-.logout-btn {
+.btn-outline-coffee {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
-    background-color: #ecc65338;
-    color: #fff;
+    background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important; 
     border-radius: 6px;
     text-decoration: none;
     font-weight: 500;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.logout-btn i {
-    font-size: 16px;
-}
 
-.logout-btn:hover {
-    background-color: #5a4400;
-    color: #fff;
+.btn-outline-coffee:hover,
+.btn-outline-coffee:focus {
+      background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
     transform: scale(1.05); /* small zoom effect */
 }
+
+
+
 
     </style>
 </head>
@@ -89,7 +91,7 @@ if (!isset($_SESSION)) {
                         <?php if(isset($_SESSION['name']) && $_SESSION['name'] != ''): ?>
                             <span><a href="profile.php"><i class="fa-solid fa-user"></i> </a>Welcome <strong><?php echo $_SESSION['name']; ?></strong>!</span>
                          
-                       <a href="../logout.php" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                       <a href="../logout.php" class="btn-outline-coffee"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
 
                         <?php else: ?>
                             <a href="../login.php"><i class="fa fa-sign-in-alt"></i> Login</a>

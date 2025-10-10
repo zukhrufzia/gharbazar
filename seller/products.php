@@ -10,14 +10,14 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'seller') {
 $seller_id = $_SESSION['id'];
 
 $query = "
-SELECT p.*, c.category_name, s.subcategory_name
+SELECT p.*, 
+       c.category_name, 
+       s.subcategory_name
 FROM products p
+LEFT JOIN categories c ON p.category_id = c.id
 LEFT JOIN subcategories s ON p.subcategory_id = s.id
-LEFT JOIN categories c ON s.category_id = c.id
 WHERE p.seller_id = '$seller_id'
-ORDER BY c.category_name ASC, s.subcategory_name ASC, p.name ASC
-
-
+ORDER BY c.category_name ASC, s.subcategory_name ASC, p.name ASC;
 ";
 $res = mysqli_query($conn, $query);
 
@@ -45,6 +45,19 @@ while($row = mysqli_fetch_assoc($res)){
 .product-card p { font-size:0.9rem; color:#666; flex-grow:1;}
 .product-card .price { font-weight:600; font-size:1rem; color:#6d5200; margin-top:10px;}
 .product-actions { margin-top:15px; display:flex; justify-content:space-between; gap:10px;}
+.badge-condition {
+    background-color:black; /* coffee brown */
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+.badge-condition {
+    z-index: 10;
+    position: absolute;
+}
 </style>
 </head>
 <body>
@@ -76,20 +89,31 @@ foreach($all_products as $row){
 
     <div class="col-md-4 mb-4 d-flex align-items-stretch">
         <div class="product-card p-3 shadow-sm">
+            <?php
+  
+
+               echo " "; // space
+   $condition = $row['condition'];
+   if($condition=='New') echo "<span class='position-absolute  badge-condition '>New</span>";
+   elseif($condition=='Second Hand') echo "<span class=' position-absolute badge bg-danger'>Second Hand</span>";
+   ?>
             <img src="../images/<?php echo htmlspecialchars($row['image']); ?>" alt="Product Image">
             <div class="mt-3 d-flex flex-column flex-grow-1">
                 <h5><?php echo htmlspecialchars($row['name']); ?></h5>
                 <p><?php echo htmlspecialchars($row['description']); ?></p>
                 <div class="price">Rs. <?php echo number_format($row['price']); ?></div>
 
-                <div class="mt-2">
-                <?php 
-                $status = $row['status'];
-                if($status=='approved') echo "<span class='badge bg-success'>Approved</span>";
-                elseif($status=='rejected') echo "<span class='badge bg-danger'>Rejected</span>";
-                else echo "<span class='badge bg-warning text-dark'>Pending</span>";
-                ?>
-                </div>
+               <div class="mt-2">
+   <?php 
+   $status = $row['status'];
+   if($status=='approved') echo "<span class='badge bg-success'>Approved</span>";
+   elseif($status=='rejected') echo "<span class='badge bg-danger'>Rejected</span>";
+   else echo "<span class='badge bg-warning text-dark'>Pending</span>";
+
+ 
+   ?>
+</div>
+
 
                 <div class="product-actions">
                     <a href="edit-product.php?id=<?php echo $row['id']; ?>" class="btn btn-sm btn-primary">Edit</a>

@@ -85,11 +85,9 @@ elseif ($row['role'] === 'buyer') {
   <link rel="stylesheet" type="text/css" href="icomoon/icomoon.css" />
   <link rel="stylesheet" type="text/css" href="css/vendor.css" />
   <link rel="stylesheet" type="text/css" href="css/style.css" />
-  <link rel="stylesheet" type="text/css" href="style.css" />
-  
   <style>
 
-    body {
+ body {
       background-color: #f7f5f0;
   
     }
@@ -108,14 +106,8 @@ elseif ($row['role'] === 'buyer') {
       margin: 0 auto;
     }
 
-    /* form h2 {
-      font-weight: 700;
-      font-size: 2rem;
-      color: #4b3e00;
-      text-align: center;
-      margin-bottom: 30px;
-    } */
-         form h2 {
+  
+       form h2 {
             text-align: center;
             font-size: 1.8rem;
             font-weight: 700;
@@ -127,7 +119,7 @@ elseif ($row['role'] === 'buyer') {
 
     label.form-label {
       font-weight: 600;
-      color: #4b3e00;
+      color: #222;
     }
 
     .form-control {
@@ -143,28 +135,39 @@ elseif ($row['role'] === 'buyer') {
       outline: none;
     }
 
-    .btn-dark {
-            background-color: #343a40;
-            border-color: #343a40;
-            font-weight: 600;
-            border-radius: 25px;
-            padding: 10px 0;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-        }
-        .btn-dark:hover {
-             background-color: #856404;
+    .btn-outline-coffee{
+     background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;    
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      padding: 10px 25px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    
+.btn-outline-coffee:hover,
+.btn-outline-coffee:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
+}
+
+     /* .btn-dark:hover {
+       background-color: #856404;
            border-color:#856404;
-        }
+    }  */
+
     p.mt-3.text-dark {
       text-align: center;
       font-weight: 500;
-      color: #4b3e00;
+      color: #6d5200;
       margin-top: 20px;
     }
 
     p.mt-3.text-dark a {
-      color: #d2a100;
+      color: #6d5200;
       font-weight: 700;
       text-decoration: none;
       transition: color 0.3s ease;
@@ -201,7 +204,7 @@ elseif ($row['role'] === 'buyer') {
             <input type="password" id="password" name="password" class="form-control" required />
           </div>
 
-          <button type="submit" name="login" class="btn btn-dark">Login</button>
+          <button type="submit" name="login" class="btn-outline-coffee">Login</button>
 
           <p class="mt-3 text-dark">
             Not registered yet? 

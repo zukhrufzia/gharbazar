@@ -13,44 +13,35 @@ include('navbar.php');
     <link rel="stylesheet" href="icomoon/icomoon.css" />
     <link rel="stylesheet" href="css/vendor.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="../style.css" />
+   
     <style>
         /* testimonial */
         .testimonial-slider { position: relative; overflow: hidden; }
         .testimonial-slide { display: none; text-align: center; padding: 20px; }
         .testimonial-slide.active { display: block; }
         .testimonial-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
-        #prev, #next { cursor: pointer; padding: 10px 20px; margin: 10px; }
-       
-.btn-coffee {
-      background-color: #343a40;           
-   border-color: #343a40;
-    color: #fff;  
-     padding: 10px 0;
-      font-size: 1rem;
-    border-radius: 25px;
-   font-weight: 600;
-    transition: background-color 0.3s ease;
+        #prev, #next { cursor: pointer;  margin: 10px; }
+.btn-outline-coffee {
+    background-color: #C5A992 !important;   /* light coffee background */
+    color: #fff !important;                 /* white text */
+    border: 2px solid #C5A992 !important;   /* same color border */
+    border-radius: 20px;                    /* rounded button */
+    font-weight: 500;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
 }
-.btn-coffee:hover {
-   background-color: #4b3e00;   /* hover par background white */
-     color: #fff;    
-       border-color:#856404;      
-    border: 1px solid #4b3e00;
+
+.btn-outline-coffee:hover,
+.btn-outline-coffee:focus {
+    background-color:#6d5200 !important;   /* darker coffee on hover */
+    color: #fff !important;
+    border-color:#6d5200 !important;
+    transform: translateY(-2px);            /* smooth hover lift */
 }
-   /* .btn-dark {
-            background-color: #343a40;
-            border-color: #343a40;
-            font-weight: 600;
-            border-radius: 25px;
-            padding: 10px 0;
-            font-size: 1rem;
-            transition: background-color 0.3s ease;
-        }
-        .btn-dark:hover {
-             background-color: #856404;
-           border-color:#856404;
-        } */
+
+
+
+ 
     </style>
 </head>
 <body>
@@ -84,12 +75,13 @@ include('navbar.php');
                 <!-- Previous / Next Buttons -->
               <div class="row mt-4 text-center">
     <div class="col">
-        <button id="prev" class="btn btn-coffee me-2">
-            <i class="fas fa-chevron-left"></i> Previous
-        </button>
-        <button id="next" class="btn btn-coffee">
-            Next <i class="fas fa-chevron-right"></i>
-        </button>
+    <button id="prev" class="btn btn-outline-coffee btn-custom">
+    <i class="fas fa-chevron-left"></i> Previous
+</button>
+<button id="next" class="btn btn-outline-coffee btn-custom">
+    Next <i class="fas fa-chevron-right"></i>
+</button>
+
     </div>
 </div>
 
